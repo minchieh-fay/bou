@@ -1,0 +1,13 @@
+services:
+  bou:
+    image: alpine:3.22
+    platform: linux/amd64
+    working_dir: /app
+    command: ["/app/bou-linux-amd64", "/app/bou.conf"]
+    init: true
+    restart: unless-stopped
+    volumes:
+      - ./bou-linux-amd64:/app/bou-linux-amd64:ro
+      - ./bou.conf:/app/bou.conf:ro
+      - /root/key:/root/key:ro
+      - ./data:/app/data
